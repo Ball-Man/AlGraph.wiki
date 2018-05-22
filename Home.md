@@ -57,3 +57,25 @@ Given a graph, it manages the Bellman-Ford-Moore algorithm's execution. It keeps
 #### BFMGUI
 Given a Queue and a Vector it generates a GUI showing the inner elements. It's used to show graphically how the algorithm is working.
 
+## The algorithm
+The algorithm itself is described inside the application. Anyway, here's a quick pseudocode:
+```cpp
+// Assuming: V number of nodes in the graph
+// Assuming: 'in' vector of false of V elements
+// Assuming: 'd' vector of integers all set to +infinity
+// Assuming: 'path' vector of integers
+bfm(Graph graph, int root, bool in[], int d[], int path[])
+Queue q = new Queue();
+q.enqueue(root);
+d[root] = 0;
+while (not q.isEmpty())
+  int u = q.dequeue();
+  in[u] = false;
+  for (v in graph.adj(u))
+    if (d[u] + graph.weight(u, v) < d[v])
+      path[v] = u;
+      d[v] = d[u] + graph.weight(u, v);
+      if (not in[v])
+        q.enqueue(v);
+        in[q] = true;
+```
